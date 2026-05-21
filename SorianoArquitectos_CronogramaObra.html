@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Obra · Casa Bosque Real · Soriano Arquitectos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0C0B;--bg2:#111110;--bg3:#161614;--bg4:#1A1918;--gold:#C4A35A;--gold-dim:#8B7240;--gold-light:#D4B87A;--stone:#9B9489;--stone-dim:#5A5650;--white:#F2EDE8;--white-dim:#C8C2BA;--border:rgba(196,163,90,0.15);--border2:rgba(196,163,90,0.07);--green:#6FCF97;--amber:#F2994A;--blue:#60A5FA;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--white);font-family:'Jost',sans-serif;font-weight:300;font-size:13px;line-height:1.5;}
+.hdr{padding:32px 32px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;}
+.hdr-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1.1;}
+.hdr-title em{font-style:italic;color:var(--gold-light);}
+.hdr-meta{text-align:right;}
+.hdr-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.hdr-sub{font-size:11px;color:var(--stone-dim);}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);}
+.tab-btn{padding:14px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--stone-dim);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;font-family:'Jost',sans-serif;transition:all .2s;}
+.tab-btn.on{color:var(--gold);border-bottom-color:var(--gold);}
+.gantt-wrap{overflow-x:auto;}
+.gantt{min-width:1100px;}
+.g-head{display:grid;background:var(--bg3);border-bottom:1px solid var(--border);}
+.g-head-row{display:flex;}
+.g-label-col{width:200px;flex-shrink:0;padding:10px 16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border-right:1px solid var(--border);}
+.g-months{flex:1;display:grid;grid-template-columns:repeat(16,1fr);}
+.g-month{padding:10px 4px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--stone-dim);text-align:center;border-right:1px solid var(--border2);}
+.g-month.q{color:var(--gold-dim);font-weight:400;}
+.g-row{display:flex;border-bottom:1px solid var(--border2);transition:background .15s;}
+.g-row:hover{background:rgba(196,163,90,0.03);}
+.g-info{width:200px;flex-shrink:0;padding:10px 16px;border-right:1px solid var(--border);}
+.g-phase-name{font-size:11px;color:var(--white-dim);margin-bottom:2px;}
+.g-phase-weeks{font-size:9px;color:var(--stone-dim);letter-spacing:.5px;}
+.g-bars{flex:1;display:grid;grid-template-columns:repeat(16,1fr);position:relative;align-items:center;padding:8px 2px;}
+.g-bar{height:10px;border-radius:2px;margin:0 1px;}
+.g-bar-fill{height:100%;border-radius:2px;width:100%;}
+.ph1{background:linear-gradient(90deg,#5A4520,var(--gold-dim));}
+.ph2{background:linear-gradient(90deg,var(--gold-dim),var(--gold));}
+.ph3{background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+.ph4{background:linear-gradient(90deg,#4A8C5C,var(--green));}
+.ph5{background:linear-gradient(90deg,#1E3A5F,var(--blue));}
+.ph6{background:linear-gradient(90deg,#6B3A1F,var(--amber));}
+.ph7{background:linear-gradient(90deg,#4A3A6B,#A78BFA);}
+.g-milestone{display:flex;align-items:center;justify-content:center;height:20px;font-size:9px;letter-spacing:1px;color:var(--bg);background:var(--gold);border-radius:2px;font-weight:500;}
+.g-row.section-hdr .g-info{background:var(--bg3);}
+.g-row.section-hdr .g-phase-name{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:400;}
+.g-row.section-hdr .g-bars{background:var(--bg3);}
+.legend{display:flex;gap:20px;flex-wrap:wrap;padding:16px;border-top:1px solid var(--border2);border-bottom:1px solid var(--border);}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--stone-dim);}
+.leg-dot{width:12px;height:8px;border-radius:2px;}
+.flow-wrap{padding:28px 24px;overflow-x:auto;}
+.flow-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--white);margin-bottom:6px;}
+.flow-sub{font-size:11px;color:var(--stone-dim);margin-bottom:24px;}
+.flow-phase{display:flex;gap:0;min-width:900px;margin-bottom:0;}
+.flow-node{background:var(--bg3);border:1px solid var(--border);padding:14px 16px;min-width:150px;max-width:170px;position:relative;flex-shrink:0;transition:all .2s;cursor:default;}
+.flow-node:hover{background:var(--bg4);border-color:var(--gold-dim);}
+.flow-node.milestone{border-color:var(--gold);background:rgba(196,163,90,0.08);}
+.flow-node.active{border-color:var(--green);background:rgba(111,207,151,0.06);}
+.fn-num{font-size:9px;letter-spacing:2px;color:var(--gold-dim);margin-bottom:4px;}
+.fn-title{font-size:11px;color:var(--white);line-height:1.4;margin-bottom:4px;}
+.fn-weeks{font-size:9px;color:var(--stone-dim);}
+.fn-dot{width:8px;height:8px;border-radius:50%;position:absolute;right:10px;top:10px;}
+.flow-arrow{width:28px;display:flex;align-items:center;justify-content:center;color:var(--gold-dim);font-size:14px;flex-shrink:0;padding-top:14px;}
+.flow-row-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:12px 0 6px;border-top:1px solid var(--border2);margin-top:8px;}
+.flow-row-label:first-child{border-top:none;margin-top:0;}
+.phases-wrap{padding:20px 24px;}
+.phases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);}
+.phase-card{background:var(--bg2);padding:24px;transition:background .2s;}
+.phase-card:hover{background:var(--bg3);}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.pc-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold-dim);line-height:1;}
+.pc-weeks{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--stone-dim);text-align:right;margin-top:8px;}
+.pc-name{font-size:12px;letter-spacing:1px;color:var(--white);margin-bottom:8px;font-weight:400;}
+.pc-desc{font-size:11px;color:var(--stone);line-height:1.7;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
+.pc-tag{font-size:9px;padding:2px 8px;border-radius:2px;border:1px solid var(--border);color:var(--stone-dim);}
+.pc-bar{height:2px;background:var(--border);margin-top:12px;border-radius:1px;}
+.pc-fill{height:100%;border-radius:1px;}
+.tab-content{display:none;}
+.tab-content.on{display:block;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div>
+    <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Soriano Arquitectos · SA-059</div>
+    <div class="hdr-title">Cronograma de <em>Construcción</em><br>Casa Bosque Real</div>
+  </div>
+  <div class="hdr-meta">
+    <div class="hdr-tag">Duración estimada</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);font-weight:300;">16 meses</div>
+    <div class="hdr-sub">Ignacio Fernández y Marlene · 2026–2028</div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab-btn on" onclick="showTab('gantt',this)">Gantt · 16 meses</button>
+  <button class="tab-btn" onclick="showTab('fases',this)">Fases de obra</button>
+  <button class="tab-btn" onclick="showTab('flujo',this)">Flujograma</button>
+</div>
+<div class="tab-content on" id="tab-gantt">
+<div class="gantt-wrap"><div class="gantt">
+  <div class="g-head"><div class="g-head-row">
+    <div class="g-label-col">Actividad</div>
+    <div class="g-months">
+      <div class="g-month q">M01<br><span style="font-size:8px">Sep 26</span></div><div class="g-month">M02<br><span style="font-size:8px">Oct 26</span></div><div class="g-month">M03<br><span style="font-size:8px">Nov 26</span></div><div class="g-month q">M04<br><span style="font-size:8px">Dic 26</span></div><div class="g-month">M05<br><span style="font-size:8px">Ene 27</span></div><div class="g-month">M06<br><span style="font-size:8px">Feb 27</span></div><div class="g-month q">M07<br><span style="font-size:8px">Mar 27</span></div><div class="g-month">M08<br><span style="font-size:8px">Abr 27</span></div><div class="g-month">M09<br><span style="font-size:8px">May 27</span></div><div class="g-month q">M10<br><span style="font-size:8px">Jun 27</span></div><div class="g-month">M11<br><span style="font-size:8px">Jul 27</span></div><div class="g-month">M12<br><span style="font-size:8px">Ago 27</span></div><div class="g-month q">M13<br><span style="font-size:8px">Sep 27</span></div><div class="g-month">M14<br><span style="font-size:8px">Oct 27</span></div><div class="g-month">M15<br><span style="font-size:8px">Nov 27</span></div><div class="g-month q">M16<br><span style="font-size:8px">Dic 27</span></div>
+    </div>
+  </div></div>
+  <div class="g-row section-hdr"><div class="g-info"><div class="g-phase-name">OBRA NEGRA</div></div><div class="g-bars"></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Limpieza y trazo</div><div class="g-phase-weeks">2 semanas</div></div><div class="g-bars"><div class="g-bar ph1" style="grid-column:1"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Cimentación</div><div class="g-phase-weeks">6–8 semanas</div></div><div class="g-bars"><div class="g-bar ph1" style="grid-column:1"><div class="g-bar-fill"></div></div><div class="g-bar ph1" style="grid-column:2"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Estructura N1 — Concreto</div><div class="g-phase-weeks">8 semanas</div></div><div class="g-bars"><div class="g-bar ph2" style="grid-column:2"><div class="g-bar-fill"></div></div><div class="g-bar ph2" style="grid-column:3"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Estructura N2 — Losas</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph2" style="grid-column:3"><div class="g-bar-fill"></div></div><div class="g-bar ph2" style="grid-column:4"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Albañilería — muros</div><div class="g-phase-weeks">8 semanas</div></div><div class="g-bars"><div class="g-bar ph2" style="grid-column:4"><div class="g-bar-fill"></div></div><div class="g-bar ph2" style="grid-column:5"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Impermeabilización</div><div class="g-phase-weeks">3 semanas</div></div><div class="g-bars"><div class="g-bar ph2" style="grid-column:5"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name" style="color:var(--green)">★ Hito — Obra negra completa</div></div><div class="g-bars"><div class="g-milestone" style="grid-column:6">M1 · Obra Negra</div></div></div>
+  <div class="g-row section-hdr"><div class="g-info"><div class="g-phase-name">INSTALACIONES</div></div><div class="g-bars"></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Hidráulica y sanitaria</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph4" style="grid-column:4"><div class="g-bar-fill"></div></div><div class="g-bar ph4" style="grid-column:5"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Eléctrica — circuitos</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph4" style="grid-column:5"><div class="g-bar-fill"></div></div><div class="g-bar ph4" style="grid-column:6"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Gas y ventilación</div><div class="g-phase-weeks">3 semanas</div></div><div class="g-bars"><div class="g-bar ph4" style="grid-column:6"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Domótica / A+V / HVAC</div><div class="g-phase-weeks">4 semanas</div></div><div class="g-bars"><div class="g-bar ph5" style="grid-column:7"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row section-hdr"><div class="g-info"><div class="g-phase-name">OBRA BLANCA</div></div><div class="g-bars"></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Cancelería y herrería</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:6"><div class="g-bar-fill"></div></div><div class="g-bar ph3" style="grid-column:7"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Plafones y yesos</div><div class="g-phase-weeks">5 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:7"><div class="g-bar-fill"></div></div><div class="g-bar ph3" style="grid-column:8"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Pisos — concreto / piedra</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:8"><div class="g-bar-fill"></div></div><div class="g-bar ph3" style="grid-column:9"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Recubrimientos y baños</div><div class="g-phase-weeks">6 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:9"><div class="g-bar-fill"></div></div><div class="g-bar ph3" style="grid-column:10"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name" style="color:var(--gold)">★ Hito — Obra blanca completa</div></div><div class="g-bars"><div class="g-milestone" style="grid-column:10">M2 · Blanca</div></div></div>
+  <div class="g-row section-hdr"><div class="g-info"><div class="g-phase-name">ACABADOS FINOS</div></div><div class="g-bars"></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Carpintería y nogal</div><div class="g-phase-weeks">8 semanas</div></div><div class="g-bars"><div class="g-bar ph6" style="grid-column:10"><div class="g-bar-fill"></div></div><div class="g-bar ph6" style="grid-column:11"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Cocina integral</div><div class="g-phase-weeks">5 semanas</div></div><div class="g-bars"><div class="g-bar ph6" style="grid-column:11"><div class="g-bar-fill"></div></div><div class="g-bar ph6" style="grid-column:12"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Iluminación y fixtures</div><div class="g-phase-weeks">4 semanas</div></div><div class="g-bars"><div class="g-bar ph7" style="grid-column:11"><div class="g-bar-fill"></div></div><div class="g-bar ph7" style="grid-column:12"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Pintura final</div><div class="g-phase-weeks">3 semanas</div></div><div class="g-bars"><div class="g-bar ph6" style="grid-column:12"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Paisajismo y exteriores</div><div class="g-phase-weeks">8 semanas</div></div><div class="g-bars"><div class="g-bar ph4" style="grid-column:12"><div class="g-bar-fill"></div></div><div class="g-bar ph4" style="grid-column:13"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row section-hdr"><div class="g-info"><div class="g-phase-name">CIERRE Y ENTREGA</div></div><div class="g-bars"></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Punch list</div><div class="g-phase-weeks">3 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:14"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Correcciones finales</div><div class="g-phase-weeks">2 semanas</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:15"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name">Limpieza profunda</div><div class="g-phase-weeks">1 semana</div></div><div class="g-bars"><div class="g-bar ph3" style="grid-column:15"><div class="g-bar-fill"></div></div></div></div>
+  <div class="g-row"><div class="g-info"><div class="g-phase-name" style="color:var(--gold-light)">★★ ENTREGA LLAVE EN MANO</div></div><div class="g-bars"><div class="g-milestone" style="grid-column:16;background:linear-gradient(90deg,var(--gold),var(--gold-light))">★ Entrega</div></div></div>
+</div></div>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot ph1"></div>Cimentación</div>
+  <div class="leg-item"><div class="leg-dot ph2"></div>Obra negra</div>
+  <div class="leg-item"><div class="leg-dot ph4"></div>Instalaciones</div>
+  <div class="leg-item"><div class="leg-dot ph3"></div>Obra blanca</div>
+  <div class="leg-item"><div class="leg-dot ph5"></div>Sistemas especiales</div>
+  <div class="leg-item"><div class="leg-dot ph6"></div>Acabados</div>
+  <div class="leg-item"><div class="leg-dot ph7"></div>Iluminación</div>
+</div>
+</div>
+<div class="tab-content" id="tab-fases">
+<div class="phases-wrap"><div class="phases-grid">
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">01</div><div class="pc-weeks">Mes 1 · 2 sem</div></div><div class="pc-name">Preparación y trazo</div><div class="pc-desc">Limpieza de terreno, replanteo topográfico, trazo de ejes, nivelación general y bancos de nivel. Instalación de baños y bodega de obra.</div><div class="pc-tags"><span class="pc-tag">Topografía</span><span class="pc-tag">Trazo</span><span class="pc-tag">Nivelación</span></div><div class="pc-bar"><div class="pc-fill ph1" style="width:12%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">02</div><div class="pc-weeks">Mes 1–2 · 8 sem</div></div><div class="pc-name">Cimentación</div><div class="pc-desc">Excavación, plantilla de concreto, zapatas o losa de cimentación según estudio de suelo, acero de refuerzo, colados y revisión estructural.</div><div class="pc-tags"><span class="pc-tag">Zapatas</span><span class="pc-tag">Concreto f'c</span><span class="pc-tag">Acero Fy</span><span class="pc-tag">Supervisión</span></div><div class="pc-bar"><div class="pc-fill ph1" style="width:25%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">03</div><div class="pc-weeks">Mes 2–4 · 12 sem</div></div><div class="pc-name">Estructura y obra negra</div><div class="pc-desc">Columnas, trabes, losas, castillos y cadenas de concreto aparente. Muros, albañilería general, rellenos y compactación con bitácora semanal.</div><div class="pc-tags"><span class="pc-tag">Concreto aparente</span><span class="pc-tag">Losas</span><span class="pc-tag">Muros</span></div><div class="pc-bar"><div class="pc-fill ph2" style="width:75%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">04</div><div class="pc-weeks">Mes 4–6 · 12 sem</div></div><div class="pc-name">Impermeabilización e instalaciones</div><div class="pc-desc">Impermeabilización de losas y azoteas. Redes hidráulicas, sanitarias y pluviales. Circuitos eléctricos, tableros. Gas LP, ventilación y preinstalación HVAC.</div><div class="pc-tags"><span class="pc-tag">Impermeabilización</span><span class="pc-tag">Hidráulica</span><span class="pc-tag">Eléctrica</span></div><div class="pc-bar"><div class="pc-fill ph4" style="width:80%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">05</div><div class="pc-weeks">Mes 5–7 · 10 sem</div></div><div class="pc-name">Cancelería y cerramiento</div><div class="pc-desc">Cancelería de aluminio o acero con cristal templado piso a techo. Herrerías, marcos y puertas de acceso. Decisión de proveedor crítica en Mes 4.</div><div class="pc-tags"><span class="pc-tag">Cristal</span><span class="pc-tag">Aluminio</span><span class="pc-tag">Fachadas</span><span class="pc-tag">Ruta crítica</span></div><div class="pc-bar"><div class="pc-fill ph3" style="width:60%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">06</div><div class="pc-weeks">Mes 6–8 · 10 sem</div></div><div class="pc-name">Obra blanca — pisos y muros</div><div class="pc-desc">Plafones, recubrimientos de piedra natural, concreto enduelado y azulejos. Pisos en todas las áreas. Aislamiento acústico.</div><div class="pc-tags"><span class="pc-tag">Piedra natural</span><span class="pc-tag">Concreto pulido</span><span class="pc-tag">Plafones</span></div><div class="pc-bar"><div class="pc-fill ph3" style="width:70%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">07</div><div class="pc-weeks">Mes 7–9 · 10 sem</div></div><div class="pc-name">Sistemas especiales</div><div class="pc-desc">Domótica, automatización de persianas, audio y video integrado, red estructurada, CCTV, seguridad y HVAC. Coordinación con especialistas.</div><div class="pc-tags"><span class="pc-tag">Domótica</span><span class="pc-tag">HVAC</span><span class="pc-tag">Audio+Video</span><span class="pc-tag">Seguridad</span></div><div class="pc-bar"><div class="pc-fill ph5" style="width:55%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">08</div><div class="pc-weeks">Mes 8–11 · 14 sem</div></div><div class="pc-name">Carpintería, cocina e iluminación</div><div class="pc-desc">Carpintería de nogal: cocina integral, closets, libreros y mobiliario fijo. Mármoles y granitos. Luminarias, iluminación arquitectónica y de acento.</div><div class="pc-tags"><span class="pc-tag">Nogal</span><span class="pc-tag">Cocina</span><span class="pc-tag">Iluminación</span><span class="pc-tag">Mármol</span></div><div class="pc-bar"><div class="pc-fill ph6" style="width:88%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">09</div><div class="pc-weeks">Mes 10–13 · 10 sem</div></div><div class="pc-name">Paisajismo y exteriores</div><div class="pc-desc">Jardines, pavimentos exteriores, alberca, terraza y pérgolas. Iluminación exterior, sistema de riego e integración botánica.</div><div class="pc-tags"><span class="pc-tag">Jardín</span><span class="pc-tag">Terraza</span><span class="pc-tag">Alberca</span><span class="pc-tag">Riego</span></div><div class="pc-bar"><div class="pc-fill ph4" style="width:80%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">10</div><div class="pc-weeks">Mes 13–14 · 5 sem</div></div><div class="pc-name">Pintura y acabados finos</div><div class="pc-desc">Pintura interior y exterior definitiva. Selladores, barnices y tratamientos de superficie en concreto aparente, madera y piedra.</div><div class="pc-tags"><span class="pc-tag">Pintura</span><span class="pc-tag">Barniz</span><span class="pc-tag">Tratamientos</span></div><div class="pc-bar"><div class="pc-fill ph6" style="width:92%"></div></div></div>
+  <div class="phase-card"><div class="pc-top"><div class="pc-num">11</div><div class="pc-weeks">Mes 14–15 · 4 sem</div></div><div class="pc-name">Punch list y correcciones</div><div class="pc-desc">Revisión exhaustiva por especialidad: carpintería, instalaciones, acabados, cancelería, iluminación y exteriores. Verificación de todos los sistemas.</div><div class="pc-tags"><span class="pc-tag">Revisión</span><span class="pc-tag">Correcciones</span><span class="pc-tag">Pruebas</span></div><div class="pc-bar"><div class="pc-fill ph3" style="width:95%"></div></div></div>
+  <div class="phase-card" style="border:1px solid var(--gold);background:rgba(196,163,90,0.05)"><div class="pc-top"><div class="pc-num" style="color:var(--gold)">12</div><div class="pc-weeks" style="color:var(--gold-dim)">Mes 16 · 2 sem</div></div><div class="pc-name" style="color:var(--gold-light)">★ Entrega llave en mano</div><div class="pc-desc">Limpieza profunda. Entrega de manuales de uso. Capacitación en domótica. Garantías documentadas. Acta de entrega firmada. Inicio de garantía de obra.</div><div class="pc-tags"><span class="pc-tag" style="border-color:var(--gold-dim);color:var(--gold-dim)">Manual de casa</span><span class="pc-tag" style="border-color:var(--gold-dim);color:var(--gold-dim)">Garantías</span><span class="pc-tag" style="border-color:var(--gold-dim);color:var(--gold-dim)">Acta entrega</span></div><div class="pc-bar"><div class="pc-fill" style="width:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold))"></div></div></div>
+</div></div>
+</div>
+<div class="tab-content" id="tab-flujo">
+<div class="flow-wrap">
+  <div class="flow-title">Flujograma de proceso constructivo</div>
+  <div class="flow-sub">Casa Bosque Real · 16 meses · Soriano Arquitectos</div>
+  <div style="overflow-x:auto"><div style="min-width:920px">
+  <div class="flow-row-label">Etapa 1 — Obra Negra (Meses 1–5)</div>
+  <div class="flow-phase">
+    <div class="flow-node active"><div class="fn-dot" style="background:var(--green)"></div><div class="fn-num">01</div><div class="fn-title">Trazo y nivelación</div><div class="fn-weeks">Sem 1–2</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">02</div><div class="fn-title">Excavación</div><div class="fn-weeks">Sem 2–3</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">03</div><div class="fn-title">Cimentación</div><div class="fn-weeks">Sem 3–8</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">04</div><div class="fn-title">Estructura N1</div><div class="fn-weeks">Sem 6–10</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">05</div><div class="fn-title">Losas y N2</div><div class="fn-weeks">Sem 10–14</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">06</div><div class="fn-title">Muros y albañilería</div><div class="fn-weeks">Sem 12–18</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node milestone"><div class="fn-dot" style="background:var(--gold)"></div><div class="fn-num" style="color:var(--gold)">M1</div><div class="fn-title" style="color:var(--gold-light)">Obra negra completa</div><div class="fn-weeks">Mes 5</div></div>
+  </div>
+  <div class="flow-row-label">Etapa 2 — Instalaciones (Meses 4–7)</div>
+  <div class="flow-phase">
+    <div class="flow-node"><div class="fn-num">07</div><div class="fn-title">Hidráulica y sanitaria</div><div class="fn-weeks">Sem 14–18</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">08</div><div class="fn-title">Eléctrica</div><div class="fn-weeks">Sem 16–20</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">09</div><div class="fn-title">Gas y HVAC</div><div class="fn-weeks">Sem 18–22</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">10</div><div class="fn-title">Impermeabilización</div><div class="fn-weeks">Sem 18–22</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">11</div><div class="fn-title">Domótica y A+V</div><div class="fn-weeks">Sem 22–26</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node milestone"><div class="fn-dot" style="background:var(--blue)"></div><div class="fn-num" style="color:var(--blue)">M2</div><div class="fn-title" style="color:var(--blue)">Instalaciones completas</div><div class="fn-weeks">Mes 7</div></div>
+  </div>
+  <div class="flow-row-label">Etapa 3 — Obra Blanca (Meses 6–10)</div>
+  <div class="flow-phase">
+    <div class="flow-node"><div class="fn-num">12</div><div class="fn-title">Cancelería y cristal</div><div class="fn-weeks">Sem 20–26</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">13</div><div class="fn-title">Plafones y yesos</div><div class="fn-weeks">Sem 24–28</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">14</div><div class="fn-title">Pisos · piedra</div><div class="fn-weeks">Sem 26–32</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">15</div><div class="fn-title">Recubrimientos y baños</div><div class="fn-weeks">Sem 28–34</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node milestone"><div class="fn-dot" style="background:var(--amber)"></div><div class="fn-num" style="color:var(--amber)">M3</div><div class="fn-title" style="color:var(--amber)">Obra blanca completa</div><div class="fn-weeks">Mes 10</div></div>
+  </div>
+  <div class="flow-row-label">Etapa 4 — Acabados Finos (Meses 9–14)</div>
+  <div class="flow-phase">
+    <div class="flow-node"><div class="fn-num">16</div><div class="fn-title">Carpintería nogal</div><div class="fn-weeks">Sem 34–40</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">17</div><div class="fn-title">Cocina integral</div><div class="fn-weeks">Sem 36–42</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">18</div><div class="fn-title">Iluminación</div><div class="fn-weeks">Sem 38–42</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">19</div><div class="fn-title">Paisajismo</div><div class="fn-weeks">Sem 40–50</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">20</div><div class="fn-title">Pintura final</div><div class="fn-weeks">Sem 48–54</div></div>
+  </div>
+  <div class="flow-row-label">Etapa 5 — Cierre y Entrega (Meses 14–16)</div>
+  <div class="flow-phase">
+    <div class="flow-node"><div class="fn-num">21</div><div class="fn-title">Punch list</div><div class="fn-weeks">Sem 54–58</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">22</div><div class="fn-title">Correcciones finales</div><div class="fn-weeks">Sem 58–62</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">23</div><div class="fn-title">Limpieza profunda</div><div class="fn-weeks">Sem 62–63</div></div>
+    <div class="flow-arrow">→</div><div class="flow-node"><div class="fn-num">24</div><div class="fn-title">Manual y garantías</div><div class="fn-weeks">Sem 63–64</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node milestone" style="border-color:var(--gold);background:rgba(196,163,90,0.12)"><div class="fn-dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></div><div class="fn-num" style="color:var(--gold)">★</div><div class="fn-title" style="color:var(--gold-light)">Entrega llave en mano</div><div class="fn-weeks" style="color:var(--gold-dim)">Mes 16</div></div>
+  </div>
+  </div></div>
+</div>
+</div>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
